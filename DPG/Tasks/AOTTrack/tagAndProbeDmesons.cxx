@@ -1267,15 +1267,14 @@ struct ProbeThirdTrack {
         if (!fillTpcOnlyCase && iTrackType == aod::tagandprobe::TrackTypes::GlobalWoDcaWoIts) {
           continue;
         }
-        if(onlyLiteSparse) {
+        if (onlyLiteSparse) {
           histos[iChannel][iTrackType] = registry.add<THnSparse>(Form("h%sVsPtProbeTag_%s", tagChannels[iChannel].data(), trackTypes[iTrackType].data()),
-                                                               "; #it{p}_{T}(probe) (GeV/#it{c}); #it{M}(D) (GeV/#it{c}^{2})",
-                                                               HistType::kTHnSparseF, {axisPtProbe, axisMass[iChannel]});
-        }
-        else {
+                                                                 "; #it{p}_{T}(probe) (GeV/#it{c}); #it{M}(D) (GeV/#it{c}^{2})",
+                                                                 HistType::kTHnSparseF, {axisPtProbe, axisMass[iChannel]});
+        } else {
           histos[iChannel][iTrackType] = registry.add<THnSparse>(Form("h%sVsPtProbeTag_%s", tagChannels[iChannel].data(), trackTypes[iTrackType].data()),
-                                                               "; #it{p}_{T}(D) (GeV/#it{c}); #it{p}_{T}(tag) (GeV/#it{c}); #it{p}_{T}(probe) (GeV/#it{c}); #it{p}_{T}^{TPC in}(probe) (GeV/#it{c}); #it{M}(D) (GeV/#it{c}^{2}); #it{M}(tag) (GeV/#it{c}^{2}); #it{#eta}(probe); #it{N}_{cross rows}^{TPC}(probe); #chi^{2}/#it{N}_{clusters}^{TPC}(probe); #it{N}_{clusters}^{ITS}(probe); radius(tag) (cm)",
-                                                               HistType::kTHnSparseF, {axisPtD, axisPtTag, axisPtProbe, axisPtProbe, axisMass[iChannel], axisMassTag[iChannel], axisEtaProbe, axisNumCrossRowTpc, axisTpcChi2PerClus, axisNumCluIts, axisRadiusTag});
+                                                                 "; #it{p}_{T}(D) (GeV/#it{c}); #it{p}_{T}(tag) (GeV/#it{c}); #it{p}_{T}(probe) (GeV/#it{c}); #it{p}_{T}^{TPC in}(probe) (GeV/#it{c}); #it{M}(D) (GeV/#it{c}^{2}); #it{M}(tag) (GeV/#it{c}^{2}); #it{#eta}(probe); #it{N}_{cross rows}^{TPC}(probe); #chi^{2}/#it{N}_{clusters}^{TPC}(probe); #it{N}_{clusters}^{ITS}(probe); radius(tag) (cm)",
+                                                                 HistType::kTHnSparseF, {axisPtD, axisPtTag, axisPtProbe, axisPtProbe, axisMass[iChannel], axisMassTag[iChannel], axisEtaProbe, axisNumCrossRowTpc, axisTpcChi2PerClus, axisNumCluIts, axisRadiusTag});
         }
         auto invMassBins = axisMass[iChannel].binEdges;
         minInvMass[iChannel] = invMassBins.front();
@@ -1283,10 +1282,9 @@ struct ProbeThirdTrack {
       }
     }
     for (int iChannel{0}; iChannel < aod::tagandprobe::TagChannels::NTagChannels; ++iChannel) {
-      if(onlyLiteSparse){
+      if (onlyLiteSparse) {
         histosGen[iChannel] = registry.add<THnSparse>(Form("hGen%s", tagChannels[iChannel].data()), ";#it{p}_{T}(tag) (GeV/#it{c});#it{p}_{T}(probe) (GeV/#it{c})", HistType::kTHnSparseF, {axisPtTag, axisPtProbe});
-      }
-      else{
+      } else {
         histosGen[iChannel] = registry.add<THnSparse>(Form("hGen%s", tagChannels[iChannel].data()), ";#it{p}_{T}(D_{parent}) (GeV/#it{c}); #it{y}(D_{parent});#it{p}_{T}(tag) (GeV/#it{c}); #it{y}(tag);#it{p}_{T}(probe) (GeV/#it{c}); #it{#eta}(probe);#it{p}_{T}^{min}(tag daughters);#it{#eta}_{max}(tag daughters); radius(tag) (cm)", HistType::kTHnSparseF, {axisPtD, axisYD, axisPtTag, axisYD, axisPtProbe, axisEtaProbe, axisPtMinTagdaught, axisAbsEtaMaxTagdaught, axisRadiusTag});
       }
     }
@@ -1381,8 +1379,7 @@ struct ProbeThirdTrack {
         if (trackSelector[iTrackType].IsSelected(trackThird)) {
           if (onlyLiteSparse) {
             histos[channel][iTrackType]->Fill(ptTrackThird, invMass);
-          }
-          else {
+          } else {
             histos[channel][iTrackType]->Fill(ptD, ptTag, ptTrackThird, ptTpcInnerTrackThird, invMass, invMassTag, etaTrackThird, numTpcCrossRowTrackThird, numTpcChi2NumCluTrackThird, numItsCluTrackThird, radius);
           }
         }
@@ -1608,15 +1605,13 @@ struct ProbeThirdTrack {
         if (mcPart.pdgCode() > 0) {
           if (onlyLiteSparse) {
             histosGen[aod::tagandprobe::DstarPlusToDzeroPi]->Fill(ptDzero, ptSoftPion);
-          }
-          else {
+          } else {
             histosGen[aod::tagandprobe::DstarPlusToDzeroPi]->Fill(mcPart.pt(), mcPart.y(), ptDzero, yDzero, ptSoftPion, etaSoftPion, ptminTagDaughers, etamaxTagDaugthers);
           }
         } else {
           if (onlyLiteSparse) {
             histosGen[aod::tagandprobe::DstarMinusToDzeroBarPi]->Fill(ptDzero, ptSoftPion);
-          }
-          else {
+          } else {
             histosGen[aod::tagandprobe::DstarMinusToDzeroBarPi]->Fill(mcPart.pt(), mcPart.y(), ptDzero, yDzero, ptSoftPion, etaSoftPion, ptminTagDaughers, etamaxTagDaugthers);
           }
         }
